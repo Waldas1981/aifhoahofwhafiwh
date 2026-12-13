@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build ready-to-install Java datapack/resource-pack ZIPs and one bundle."""
+"""Build the Java packs, an importable singleplayer world ZIP, and a bundle."""
 from __future__ import annotations
 
 import shutil
@@ -17,6 +17,8 @@ VERSION = "26.3"
 DP_ZIP = DIST / f"Wreath_Of_The_Underground_Datapack_Java_{VERSION}.zip"
 RP_ZIP = DIST / f"Wreath_Of_The_Underground_Resourcepack_Java_{VERSION}.zip"
 BUNDLE = DIST / f"Wreath_Of_The_Underground_Bundle_Java_{VERSION}.zip"
+WORLD_ZIP = DIST / f"Wreath_Of_The_Underground_World_Java_{VERSION}.zip"
+WORLD_ROOT = DIST / f"Wreath_Of_The_Underground_World_Java_{VERSION}"
 FOLDER_BUNDLE = DIST / f"Wreath_Of_The_Underground_Java_{VERSION}"
 
 
@@ -43,18 +45,23 @@ def main() -> int:
     shutil.copytree(RP, FOLDER_BUNDLE / "resourcepack")
     shutil.copy2(ROOT / "README.md", FOLDER_BUNDLE / "README.md")
 
-    # The main bundle includes both visible folder layouts and the ready-to-install ZIPs.
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_world.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_world.py")], check=True)
+
+    # The main bundle includes visible pack folders, separate pack ZIPs, and a world ZIP.
     with zipfile.ZipFile(BUNDLE, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         archive.write(ROOT / "README.md", "README.md")
         archive.write(DP_ZIP, DP_ZIP.name)
         archive.write(RP_ZIP, RP_ZIP.name)
+        archive.write(WORLD_ZIP, WORLD_ZIP.name)
         for pack_name, source in (("datapack", DP), ("resourcepack", RP)):
             for path in sorted(source.rglob("*")):
                 if path.is_file():
                     archive.write(path, (Path(pack_name) / path.relative_to(source)).as_posix())
     print(
         f"Built:\n  {DP_ZIP.relative_to(ROOT)}\n  {RP_ZIP.relative_to(ROOT)}\n"
-        f"  {BUNDLE.relative_to(ROOT)}\n  {FOLDER_BUNDLE.relative_to(ROOT)}"
+        f"  {WORLD_ZIP.relative_to(ROOT)}\n  {BUNDLE.relative_to(ROOT)}\n"
+        f"  {FOLDER_BUNDLE.relative_to(ROOT)}\n  {WORLD_ROOT.relative_to(ROOT)}"
     )
     return 0
 

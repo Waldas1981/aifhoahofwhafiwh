@@ -1,6 +1,6 @@
 # The Wreath of the Underground
 
-A vanilla **Minecraft Java Edition datapack + resource pack** implementing the relic shown in the supplied reference. I chose a datapack instead of a loader mod: the gameplay runs server-side, so the same world can move from singleplayer to a vanilla multiplayer server without installing Fabric/Forge/NeoForge. The matching resource pack supplies the custom 3D item and animated crystals.
+A vanilla **Minecraft Java Edition world save** with the Wreath datapack already enabled and its resource pack embedded. I chose a datapack instead of a loader mod: the gameplay runs server-side, so this starter world can move to a vanilla multiplayer server without installing Fabric/Forge/NeoForge. The bundled world resource pack supplies the custom 3D item and animated crystals in singleplayer.
 
 ## Target
 
@@ -50,21 +50,23 @@ Amethyst   Diamond      Amethyst
 
 The recipe output is the tagged, named custom item. The give function is available for testing/admin use.
 
-## Install in singleplayer
+## Use it as a world (singleplayer)
 
-1. Extract the bundle ZIP. It contains `datapack/` and `resourcepack/` folders (each with `pack.mcmeta` at its root) plus ready-to-install ZIPs for both packs.
-2. In Minecraft, open the target world's **Edit** screen and choose **Open World Folder**. Copy the `datapack/` folder into that world's `datapacks` folder (or place the datapack ZIP there, left zipped).
-3. Copy the `resourcepack/` folder into `.minecraft/resourcepacks` (or place the resource-pack ZIP there), then enable it under **Options → Resource Packs**.
-4. Load/reload the world. Run `/reload` if it was already open.
-5. For a quick test, run `/function wreath:give` in chat. Check charge/cooldown with `/function wreath:status`.
-6. In normal survival, craft it with the recipe above after the Echo Shard unlock.
+1. Download `deliverables/Wreath_Of_The_Underground_World_Java_26.3.zip` (also inside the bundle ZIP).
+2. Extract it into `.minecraft/saves`. The extracted `Wreath_of_the_Underground_26.3` folder should have `level.dat` at its top level.
+3. Start **Minecraft Java 26.3** and open **The Wreath of the Underground**. The datapack is enabled in the save, and the custom resource pack is bundled at `resourcepacks/resources.zip` for singleplayer.
+4. For a quick test, cheats are enabled: run `/function wreath:give`. Check charge/cooldown with `/function wreath:status`.
 
-The datapack still provides the gameplay if the resource pack is disabled, but the item will look like its vanilla carrot-on-a-stick base item.
+This is a **fresh starter world**, not a conversion of or addition to an existing world. It is a Java world ZIP, not a Bedrock `.mcworld` file. To use the item in an existing save instead, put the datapack ZIP in that world's `datapacks` folder and enable the resource-pack ZIP from **Options → Resource Packs**.
+
+## Install the packs into an existing save
+
+The bundle ZIP also contains `datapack/` and `resourcepack/` folders, each with `pack.mcmeta` at its root, plus separate ready-to-install ZIPs. Put the datapack in the target world's `datapacks` folder, put the resource pack in `.minecraft/resourcepacks`, enable it, then run `/reload`.
 
 ## Move the world to multiplayer
 
 - Install the datapack ZIP in the **server world's** `datapacks` folder and run `/reload` (or restart).
-- Give every player the resource pack, or host it and configure the server resource-pack download in `server.properties`.
+- The world-embedded `resourcepacks/resources.zip` applies in singleplayer; a dedicated server does not distribute it. Give every player the resource pack, or host it and configure the server resource-pack download in `server.properties`.
 - The gameplay, energy, cooldowns, combat fade and mob effects are per-player/server-side. Clients need the resource pack only for the custom appearance and animated texture.
 
 ## Art and rebuild
@@ -73,7 +75,7 @@ The datapack still provides the gameplay if the resource pack is disabled, but t
 - Hand-built pixel textures include animated amethyst and soul crystals, a skull clasp, chain/iron detailing, and pack icons. The crystal textures pulse in-game; vanilla item models do not support bone/skeletal animation, so the pack uses animated textures and cast particles instead of requiring an Animated Java plugin or client mod.
 - `scripts/generate_art.py` regenerates the model, textures and icons using only Python's standard library.
 - `scripts/validate_pack.py` checks required datapack/resource-pack folders, JSON, function references, recipe/model links, texture dimensions and scoreboard-name limits.
-- `python scripts/build_packs.py` validates and creates install ZIPs plus `deliverables/Wreath_Of_The_Underground_Java_26.3/{datapack,resourcepack}/`.
+- `python scripts/build_packs.py` validates and creates the world ZIP, pack ZIPs, and folder-based installs under `deliverables/`.
 
 ## Known vanilla limitation
 

@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "hit_a_target": {
+      "trigger": "minecraft:player_hurt_entity"
+    }
+  },
+  "rewards": {
+    "function": "wreath:ability/combat_fade"
+  }
+}
