@@ -1,0 +1,1 @@
+tellraw @s [{"text":"WREATH  ","color":"light_purple","bold":true},{"text":"Energy ","color":"gray"},{"score":{"name":"*","objective":"wreath_energy"},"color":"aqua"},{"text":"/100    Cooldown ","color":"gray"},{"score":{"name":"*","objective":"wreath_cooldown"},"color":"yellow"},{"text":" ticks","color":"dark_gray"}]
